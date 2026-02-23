@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart — BlueGadget</title>
+  <meta name="description" content="Your cart. Checkout via WhatsApp." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="cart">
+
+<header class="topbar">
+  <div class="container">
+    <div class="nav">
+      <a class="brand" href="index.html" aria-label="Go to home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>BlueGadget</span>
+      </a>
+
+      <nav class="navlinks" aria-label="Primary">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="shop.html">Shop</a>
+        <a data-nav href="about.html">About</a>
+        <a data-nav href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="icon-btn cart-pill" href="cart.html" aria-label="Open cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 7h14l-1.6 8.5a2 2 0 0 1-2 1.5H9.2a2 2 0 0 1-2-1.6L5.3 3.5A1.5 1.5 0 0 0 3.9 2.3H2"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.5 22a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"/>
+            <path d="M18.5 22a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" fill="currentColor"/>
+          </svg>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </a>
+
+        <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile">
+      <a data-nav href="index.html">Home</a>
+      <a data-nav href="shop.html">Shop</a>
+      <a data-nav href="about.html">About</a>
+      <a data-nav href="contact.html">Contact</a>
+      <a data-nav href="cart.html">Cart</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Your cart</h1>
+      <p>Review items, update quantities, then checkout via WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cart">
+        <div class="card pad">
+          <div class="section-title" style="margin-bottom:10px">
+            <h2 style="margin:0">Items</h2>
+            <button id="clearCartBtn" class="btn ghost" type="button">Clear cart</button>
+          </div>
+
+          <div id="emptyCart" class="card pad" style="display:none; box-shadow:none">
+            <strong>Your cart is empty.</strong>
+            <p class="muted">Go to the shop and add items.</p>
+            <a class="btn primary" href="shop.html">Open shop</a>
+          </div>
+
+          <div style="overflow:auto">
+            <table class="table" aria-label="Cart table">
+              <thead>
+                <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>
+              </thead>
+              <tbody id="cartBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card pad summary">
+          <h2 style="margin:0 0 10px; font-size:18px">Checkout</h2>
+          <div class="row"><span class="muted">Subtotal</span><strong id="sumSubtotal">₦0</strong></div>
+          <div class="row"><span class="muted">Delivery</span><strong id="sumDelivery">₦0</strong></div>
+          <div class="row"><span class="muted">Total</span><strong id="sumTotal" class="total">₦0</strong></div>
+
+          <div class="section sm"></div>
+
+          <div class="small">Customer details (optional but recommended)</div>
+          <div class="form" style="margin-top:10px">
+            <input id="custName" class="input" type="text" placeholder="Full name" />
+            <input id="custPhone" class="input" type="tel" placeholder="Phone number" />
+            <input id="custLocation" class="input" type="text" placeholder="Delivery location (city/area)" />
+            <textarea id="custNote" placeholder="Note (color, storage, preferred delivery time, etc.)"></textarea>
+            <button id="checkoutWhatsAppBtn" class="btn primary" type="button">Checkout on WhatsApp</button>
+            <div class="note">This opens WhatsApp with your cart summary. Confirm payment & delivery in chat.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="gap:10px">
+          <span class="logo" aria-hidden="true"></span>
+          <strong>BlueGadget</strong>
+        </div>
+        <small>Premium phones, iPhones, laptops & accessories — fast response on WhatsApp.</small>
+      </div>
+
+      <div>
+        <strong style="color:var(--text)">Pages</strong>
+        <div class="grid" style="gap:8px; margin-top:10px">
+          <a href="shop.html">Shop</a>
+          <a href="cart.html">Cart</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <strong style="color:var(--text)">Shop</strong>
+        <div class="grid" style="gap:8px; margin-top:10px">
+          <a href="shop.html">iPhones</a>
+          <a href="shop.html">Laptops</a>
+          <a href="shop.html">Accessories</a>
+          <a href="shop.html">Smart Devices</a>
+        </div>
+      </div>
+
+      <div>
+        <strong style="color:var(--text)">Support</strong>
+        <div class="grid" style="gap:8px; margin-top:10px">
+          <a href="contact.html">Contact Us</a>
+          <a href="about.html#policies">Delivery & Policies</a>
+          <a href="about.html#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section sm" style="padding-bottom:0">
+      <div class="muted">© <span id="year"></span> BlueGadget. Built for WhatsApp checkout.</div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<a id="floatingWhatsApp" class="floating-wa" href="https://wa.me/2348164186464" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M19.11 17.29c-.28-.14-1.66-.82-1.92-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.17.19-.33.21-.61.07-.28-.14-1.2-.44-2.28-1.39-.84-.75-1.41-1.68-1.58-1.96-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.5.14-.17.19-.28.28-.47.09-.19.05-.35-.02-.5-.07-.14-.64-1.54-.87-2.11-.23-.55-.47-.48-.64-.49l-.55-.01c-.19 0-.5.07-.76.35-.26.28-1 1-1 2.43 0 1.43 1.03 2.81 1.18 3 .14.19 2.03 3.09 4.92 4.33.69.3 1.22.48 1.64.61.69.22 1.32.19 1.82.12.55-.08 1.66-.68 1.89-1.34.23-.66.23-1.22.16-1.34-.07-.12-.26-.19-.54-.33z"/>
+    <path d="M26.6 5.4A14.87 14.87 0 0 0 16.02 1C7.79 1 1.1 7.69 1.1 15.92c0 2.55.67 5.05 1.95 7.26L1 31l7.98-2.09a14.9 14.9 0 0 0 7.05 1.79h.01c8.23 0 14.92-6.69 14.92-14.92 0-3.98-1.55-7.72-4.36-10.47zm-10.58 22.8h-.01a12.4 12.4 0 0 1-6.32-1.73l-.45-.27-4.73 1.24 1.26-4.61-.3-.47a12.37 12.37 0 0 1-1.91-6.6C3.56 9.11 9.2 3.47 16.02 3.47c3.3 0 6.39 1.29 8.72 3.62a12.25 12.25 0 0 1 3.62 8.71c0 6.82-5.64 12.4-12.34 12.4z"/>
+  </svg>
+</a>
+
+<script src="js/products.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
